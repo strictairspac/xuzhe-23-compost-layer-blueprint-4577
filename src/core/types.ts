@@ -16,4 +16,39 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+/** 收班称量对账：凭证辨不清料号时为待核对，不参与配对。 */
+export type SignedVoucher = {
+  id: string
+  material: string
+  weightGrams: number
+  signedAt: string
+  status: 'active' | 'pending'
+  note: string
+}
+export type WeighingStatus = 'active' | 'inactive'
+export type ReconcileWeighing = {
+  id: string
+  material: string
+  weightGrams: number
+  measuredAt: string
+  late: boolean
+  status: WeighingStatus
+  note: string
+}
+export type PairSource = 'auto' | 'manual'
+export type PairDropReason = 'record-missing' | 'voucher-pending' | 'weighing-inactive' | 'edge-gone'
+export type ReconcilePair = {
+  voucherId: string
+  weighingId: string
+  source: PairSource
+  confirmedAt: string
+}
+export type ReconcileState = {
+  vouchers: SignedVoucher[]
+  weighings: ReconcileWeighing[]
+  pairs: ReconcilePair[]
+  drops: { pair: ReconcilePair; reason: PairDropReason; at: string }[]
+}
+
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; reconcile: ReconcileState }

@@ -5,6 +5,7 @@ import { meta, rowTime } from '../core/workspace'
 import { useWorkspace, workspace } from '../store'
 import ResultPanel from '../components/ResultPanel.vue'
 import SectionHead from '../components/SectionHead.vue'
+import ReconcileBoard from '../components/ReconcileBoard.vue'
 
 const app = useWorkspace()
 const selected = ref('')
@@ -43,6 +44,8 @@ function choose(id: string) {
       </div>
       <ResultPanel :result="run.result" />
     </div>
-    <section v-else class="empty">暂无结果。<RouterLink class="app-link" to="/workbench">前往{{ meta.modules[2] }}</RouterLink></section>
+    <section v-else class="empty">暂无演算结果。<RouterLink class="app-link" to="/workbench">前往{{ meta.modules[2] }}</RouterLink> 下方收班对账可直接使用演示凭证。</section>
+
+    <ReconcileBoard class="reconcile-block" />
   </main>
 </template>
